@@ -1,0 +1,42 @@
+{
+  "name": "contractdrift-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-knowledge API contract time-machine workbench built on AWS Amplify Gen 2 Free Tier. Captures schema drift and webhook incidents to deterministically generate regression tests, AST state-machine diffs, PII-masked fixtures, and local replay sandboxes.",
+  "scripts": {
+    "predev": "node scripts/sync-amplify-outputs.mjs",
+    "dev": "vite --port 5173",
+    "prebuild": "node scripts/sync-amplify-outputs.mjs",
+    "build": "tsc -b && vite build",
+    "prepreview": "node scripts/sync-amplify-outputs.mjs",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit && tsc -p amplify/tsconfig.json --noEmit",
+    "pretest:unit": "node scripts/sync-amplify-outputs.mjs",
+    "test:unit": "vitest run",
+    "test:watch": "vitest",
+    "pretest:e2e": "node scripts/sync-amplify-outputs.mjs",
+    "test:e2e": "playwright test",
+    "amplify:sandbox": "npx ampx sandbox --outputs-out-dir public"
+  },
+  "dependencies": {
+    "aws-amplify": "^6.14.2",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.487.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@aws-amplify/backend": "^1.14.0",
+    "@aws-amplify/backend-cli": "^1.6.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2",
+    "vitest": "^3.1.1",
+    "zod": "^3.25.17"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+*.local
+.amplify
+amplify_outputs.json
+.env
+.env.*
+!.env.example
+coverage
+playwright-report
+test-results

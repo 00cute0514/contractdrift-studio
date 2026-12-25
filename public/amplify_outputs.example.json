@@ -1,0 +1,5 @@
+{
+  "version": "1",
+  "mode": "local-edge-sandbox",
+  "note": "Tracked sample placeholder for zero-404 offline preview and clean Git clones. Automatically seeded into public/amplify_outputs.json when absent; overwritten with live Cognito/AppSync credentials via `npx ampx sandbox --outputs-out-dir public` or `npx ampx pipeline-deploy --outputs-out-dir public`."
+}
